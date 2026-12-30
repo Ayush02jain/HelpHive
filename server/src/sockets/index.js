@@ -14,9 +14,23 @@ export function initSocketServer(httpServer, env) {
     path: "/socket.io",
     allowRequest: (req, callback) => {
       const origin = req.headers.origin;
-      if (!origin || origin !== env.clientOrigin) {
-        return callback("Origin not allowed", false);
+      if (origin) {
+        return origin === env.clientOrigin
+          ? callback(null, true)
+          : callback("Origin not allowed", false);
       }
+
+      // Browsers always send Origin on WebSocket upgrades; reject if missing
+      if (req.headers.upgrade?.toLowerCase() === "websocket") {
+        return callback("Origin required for WebSocket", false);
+      }
+
+      // Same-origin GET polling requests omit Origin; validate Referer if present
+      const referer = req.headers.referer;
+      if (referer && !referer.startsWith(`${env.clientOrigin}/`) && referer !== env.clientOrigin) {
+        return callback("Referer not allowed", false);
+      }
+
       return callback(null, true);
     },
   });

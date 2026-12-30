@@ -57,6 +57,26 @@ HelpHive is a community-scoped errand board built on the MERN stack (MongoDB, Ex
    NODE_ENV=production npm start
    ```
 
+## Production Deployment (Render + MongoDB Atlas)
+A [render.yaml](render.yaml) Blueprint is included for single-origin deployment (Express serves `client/dist` and `/api/v1` + `/socket.io` from one Web Service).
+
+1. **MongoDB Atlas:** Create a cluster, an app database user (`readWrite` on the `helphive` database), and configure network access.
+2. **Push to GitHub:** Commit and push the repository with `package-lock.json` files.
+3. **Create Render Web Service:** Connect the repo (or use `render.yaml`).
+   - **Build Command:** `npm ci && npm --prefix server ci && npm --prefix client ci && npm run build`
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/v1/health`
+4. **Environment Variables on Render:**
+   - `NODE_ENV=production`
+   - `TRUST_PROXY=true`
+   - `MONGODB_URI=<your-atlas-uri>`
+   - `JWT_SECRET=<random-32+-char-secret>`
+   - `JWT_ISSUER=helphive`
+   - `JWT_AUDIENCE=helphive-web`
+   - `CLIENT_ORIGIN=https://<your-service>.onrender.com` (no trailing slash)
+   - `ALLOW_SEED=false`
+5. **Verify Live Deployment:** Check `GET /api/v1/health`, sign in, hard-refresh `/activity`, test geolocation prompt over HTTPS, and test two-browser Socket.IO updates.
+
 ## Documentation
 - [API Contract](docs/API.md)
 - [Test Report](docs/TEST_REPORT.md)

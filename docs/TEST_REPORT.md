@@ -22,5 +22,11 @@
 - **Command:** `npm run build` (`vite build`)
 - **Result:** Passed (`1687 modules transformed`, `dist/index.html`, CSS, and JS generated in `client/dist/`).
 
-## Manual / Browser Scenarios Remaining
-- T27: Visual & keyboard check in a live browser at 360px, 768px, and desktop widths (requires a running MongoDB URI for `npm run dev` or `npm start`).
+## Manual / Browser Verification (Chrome DevTools)
+- **URL:** `http://localhost:5173` (with seeded in-memory MongoDB)
+- **Result:** Passed
+  - Redirect to `/login`, sign-in (`requester@campus.test`), `/board` seeded cards, category filter, keyword search, and filter reset.
+  - `/errands/:id` detail view, `/activity` hard refresh (`ignoreCache: true`) session persistence & tabs, `/profile/:id` stats & reviews.
+  - `360x800` mobile viewport layout & mobile navigation menu verified visually without horizontal overflow.
+  - Socket.IO polling/WebSocket handshake (`200`, no `"Reconnecting..."` badge) and inline SVG favicon (no `404`) verified after fix.
+
