@@ -63,7 +63,7 @@ A [render.yaml](render.yaml) Blueprint is included for single-origin deployment 
 1. **MongoDB Atlas:** Create a cluster, an app database user (`readWrite` on the `helphive` database), and configure network access.
 2. **Push to GitHub:** Commit and push the repository with `package-lock.json` files.
 3. **Create Render Web Service:** Connect the repo (or use `render.yaml`).
-   - **Build Command:** `npm ci && npm --prefix server ci && npm --prefix client ci && npm run build`
+   - **Build Command:** `npm ci && npm --prefix server ci && npm --prefix client ci --include=dev && npm run build`
    - **Start Command:** `npm start`
    - **Health Check Path:** `/api/v1/health`
 4. **Environment Variables on Render:**
