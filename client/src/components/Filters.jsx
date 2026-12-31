@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { MapPin, RefreshCw, Search } from "lucide-react";
 import { CATEGORIES, RADIUS_OPTIONS } from "../lib/constants.js";
 
 export function Filters({
@@ -31,29 +30,23 @@ export function Filters({
   }, [localQ, q, onQChange]);
 
   return (
-    <div className="bg-hive-surface border border-hive-border rounded-xl p-4 space-y-3">
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search
-            className="w-4 h-4 text-hive-muted absolute left-3 top-1/2 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={localQ}
-            onChange={(e) => setLocalQ(e.target.value)}
-            placeholder="Search requests..."
-            aria-label="Search requests"
-            maxLength={80}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-hive-border bg-hive-bg/50 text-sm text-hive-text placeholder:text-hive-muted focus:bg-white"
-          />
-        </div>
+    <div className="space-y-3 mt-6 mb-10">
+      <div className="flex flex-wrap items-center gap-4">
+        <input
+          type="search"
+          value={localQ}
+          onChange={(e) => setLocalQ(e.target.value)}
+          placeholder="Search requests..."
+          aria-label="Search requests"
+          maxLength={80}
+          className="flex-[1_1_260px] px-4 py-2.5 rounded-[12px] border border-[#c9b3bb] bg-white text-[16px] text-[#14291f] placeholder:text-[#5d6b64]"
+        />
 
         <select
           value={category}
           onChange={(e) => onCategoryChange(e.target.value)}
-          aria-label="Filter by category"
-          className="px-3 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
+          aria-label="Category"
+          className="px-4 py-2.5 rounded-[12px] border border-[#c9b3bb] bg-white text-[16px] text-[#14291f]"
         >
           <option value="">All categories</option>
           {CATEGORIES.map((c) => (
@@ -63,62 +56,56 @@ export function Filters({
           ))}
         </select>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleNearby}
-            aria-pressed={nearbyEnabled}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm font-medium transition-colors ${
-              nearbyEnabled
-                ? "bg-hive-primary text-white border-hive-primary"
-                : "bg-white text-hive-text border-hive-border hover:bg-hive-bg"
-            }`}
-          >
-            <MapPin className="w-4 h-4" aria-hidden="true" />
-            Nearby
-          </button>
+        <button
+          type="button"
+          onClick={onToggleNearby}
+          aria-pressed={nearbyEnabled}
+          className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] border text-[16px] font-medium hover:-translate-y-[3px] hover:-rotate-1 transition-transform ${
+            nearbyEnabled
+              ? "bg-[#c2336b] text-white border-[#c2336b]"
+              : "bg-white text-[#14291f] border-[#c9b3bb]"
+          }`}
+        >
+          📍 Nearby
+        </button>
 
-          {nearbyEnabled && (
-            <select
-              value={radiusKm}
-              onChange={(e) => onRadiusChange(Number(e.target.value))}
-              aria-label="Nearby radius in kilometers"
-              className="px-2.5 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
-            >
-              {RADIUS_OPTIONS.map((r) => (
-                <option key={r} value={r}>
-                  {r} km
-                </option>
-              ))}
-            </select>
-          )}
-
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={isFetching}
-            aria-label="Refresh board"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hive-border bg-white text-sm font-medium text-hive-text hover:bg-hive-bg disabled:opacity-50"
+        {nearbyEnabled && (
+          <select
+            value={radiusKm}
+            onChange={(e) => onRadiusChange(Number(e.target.value))}
+            aria-label="Nearby radius in kilometers"
+            className="px-3 py-2.5 rounded-[12px] border border-[#c9b3bb] bg-white text-[16px] text-[#14291f]"
           >
-            <RefreshCw
-              className={`w-4 h-4 ${isFetching ? "animate-spin" : ""}`}
-              aria-hidden="true"
-            />
-            <span className="hidden sm:inline">Refresh</span>
-          </button>
-        </div>
+            {RADIUS_OPTIONS.map((r) => (
+              <option key={r} value={r}>
+                {r} km
+              </option>
+            ))}
+          </select>
+        )}
+
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={isFetching}
+          aria-label="Refresh board"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[12px] border border-[#c9b3bb] bg-white text-[16px] font-medium text-[#14291f] hover:-translate-y-[3px] hover:-rotate-1 transition-transform disabled:opacity-50"
+        >
+          <span className={isFetching ? "inline-block animate-spin" : ""}>🔄</span>
+          <span>Refresh</span>
+        </button>
       </div>
 
       {geoStatus === "requesting" && (
-        <p className="text-xs text-hive-muted">Requesting approximate browser location...</p>
+        <p className="text-xs text-[#5d6b64]">Requesting approximate browser location...</p>
       )}
       {geoStatus === "denied" && (
-        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+        <p className="text-xs text-[#14291f] bg-[#fff3c4] border border-[#e9c98f] rounded-[12px] px-4 py-2">
           Location permission was denied. Showing the regular community board instead.
         </p>
       )}
       {geoStatus === "unavailable" && (
-        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+        <p className="text-xs text-[#14291f] bg-[#fff3c4] border border-[#e9c98f] rounded-[12px] px-4 py-2">
           Location is unavailable on this device. Showing the regular community board.
         </p>
       )}

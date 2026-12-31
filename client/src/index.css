@@ -4,12 +4,56 @@
 
 @layer base {
   body {
-    @apply bg-hive-bg text-hive-text font-sans;
+    background-color: #ffe3ec;
+    color: #14291f;
+    font-family: "Fredoka", system-ui, sans-serif;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-hive-primary;
+    outline: 3px solid #f2b632;
+    outline-offset: 2px;
   }
+}
+
+/* Mini sugar cup on errand cards: fills on card hover or focus-within */
+.hh-mini-cup {
+  position: relative;
+  width: 26px;
+  height: 28px;
+  margin-right: 10px;
+  border: 3px solid #14291f;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  flex-shrink: 0;
+}
+
+.hh-mini-cup::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15%;
+  background: #e9c98f;
+  border-radius: 0 0 7px 7px;
+  transition: height 0.5s;
+}
+
+.hh-mini-cup::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 5px;
+  width: 7px;
+  height: 11px;
+  border: 3px solid #14291f;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.hh-card:hover .hh-mini-cup::before,
+.hh-card:focus-within .hh-mini-cup::before {
+  height: 90%;
 }
 
 @media (prefers-reduced-motion: reduce) {

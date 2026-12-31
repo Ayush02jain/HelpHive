@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LogOut, Menu, Plus, Shield, User, X } from "lucide-react";
+import { Menu, Shield, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLiveUpdates } from "../../hooks/useLiveUpdates.js";
@@ -17,25 +17,26 @@ export function AppLayout() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+    `px-3.5 py-2 rounded-[10px] text-sm font-medium transition-colors ${
       isActive
-        ? "bg-hive-primary/10 text-hive-primary"
-        : "text-hive-muted hover:text-hive-text hover:bg-hive-bg"
+        ? "bg-hive-bg text-hive-text"
+        : "text-hive-text hover:bg-hive-bg/50"
     }`;
 
   return (
     <div className="min-h-screen flex flex-col bg-hive-bg text-hive-text">
       <header className="bg-hive-surface border-b border-hive-border sticky top-0 z-30">
-        <div className="max-w-[1200px] mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <Link to="/board" className="flex items-center gap-2 font-bold text-lg text-hive-text">
-              <span className="w-7 h-7 rounded-lg bg-hive-primary text-white flex items-center justify-center text-sm font-bold">
-                H
-              </span>
+        <div className="max-w-[1100px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-5">
+            <Link
+              to="/board"
+              className="text-[26px] font-semibold tracking-tight text-hive-text flex items-center gap-1.5"
+            >
+              <span aria-hidden="true">☕</span>
               <span>HelpHive</span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+            <nav className="hidden md:flex items-center gap-3" aria-label="Primary">
               <NavLink to="/board" className={navLinkClass}>
                 Board
               </NavLink>
@@ -55,50 +56,43 @@ export function AppLayout() {
 
           <div className="hidden md:flex items-center gap-3">
             {liveStatus === "reconnecting" && (
-              <span className="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+              <span className="text-xs text-amber-900 bg-[#fff3c4] border border-[#e9c98f] px-2.5 py-1 rounded-full">
                 Reconnecting...
               </span>
             )}
-            <span className="text-xs text-hive-muted border-r border-hive-border pr-3">
+            <span className="text-sm text-hive-muted">
               {COMMUNITY_NAMES[user?.communityId] || user?.communityId}
             </span>
             <Link
-              to="/errands/new"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-hive-primary hover:bg-hive-primary-hover text-white text-sm font-semibold"
-            >
-              <Plus className="w-4 h-4" aria-hidden="true" />
-              Post help
-            </Link>
-            <Link
               to={`/profile/${user?.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hive-border text-sm font-medium text-hive-text hover:bg-hive-bg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-hive-input-border bg-white text-sm font-medium text-hive-text hover:-translate-y-0.5 hover:-rotate-1 transition-transform"
             >
-              <User className="w-4 h-4 text-hive-primary" aria-hidden="true" />
-              <span className="max-w-[120px] truncate">{user?.name}</span>
+              <span aria-hidden="true">👤</span>
+              <span className="max-w-[140px] truncate">{user?.name}</span>
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              aria-label="Sign out"
-              className="p-2 rounded-lg text-hive-muted hover:text-hive-danger hover:bg-red-50"
+              aria-label="Log out"
+              title="Log out"
+              className="px-3.5 py-2 rounded-xl border border-hive-input-border bg-white text-sm font-medium text-hive-text hover:text-hive-danger hover:-translate-y-0.5 hover:-rotate-1 transition-transform"
             >
-              <LogOut className="w-4 h-4" />
+              ↪
             </button>
           </div>
 
           <div className="flex md:hidden items-center gap-2">
             <Link
               to="/errands/new"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-hive-primary text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-hive-primary text-white text-xs font-medium"
             >
-              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-              Post
+              + Post
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-lg border border-hive-border text-hive-text"
+              className="p-2 rounded-xl border border-hive-input-border bg-white text-hive-text"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -106,33 +100,33 @@ export function AppLayout() {
         </div>
 
         {mobileOpen && (
-          <nav className="md:hidden border-t border-hive-border bg-hive-surface px-4 py-3 space-y-1">
+          <nav className="md:hidden border-t border-hive-border bg-hive-surface px-6 py-3 space-y-1">
             <NavLink
               to="/board"
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-hive-text hover:bg-hive-bg"
+              className="block px-3.5 py-2 rounded-[10px] text-sm font-medium text-hive-text hover:bg-hive-bg"
             >
               Board
             </NavLink>
             <NavLink
               to="/activity"
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-hive-text hover:bg-hive-bg"
+              className="block px-3.5 py-2 rounded-[10px] text-sm font-medium text-hive-text hover:bg-hive-bg"
             >
               My Activity
             </NavLink>
             <NavLink
               to={`/profile/${user?.id}`}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-hive-text hover:bg-hive-bg"
+              className="block px-3.5 py-2 rounded-[10px] text-sm font-medium text-hive-text hover:bg-hive-bg"
             >
-              My Profile ({user?.name})
+              👤 {user?.name}
             </NavLink>
             {user?.role === "ADMIN" && (
               <NavLink
                 to="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 rounded-lg text-sm font-medium text-hive-text hover:bg-hive-bg"
+                className="block px-3.5 py-2 rounded-[10px] text-sm font-medium text-hive-text hover:bg-hive-bg"
               >
                 Admin Moderation
               </NavLink>
@@ -140,15 +134,15 @@ export function AppLayout() {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-hive-danger hover:bg-red-50"
+              className="w-full text-left px-3.5 py-2 rounded-[10px] text-sm font-medium text-hive-danger hover:bg-red-50"
             >
-              Sign out
+              ↪ Sign out
             </button>
           </nav>
         )}
       </header>
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-[1100px] w-full mx-auto px-6 py-6">
         <Outlet />
       </main>
     </div>

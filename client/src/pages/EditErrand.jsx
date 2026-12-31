@@ -46,11 +46,15 @@ export function EditErrand() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-hive-text">Edit request</h1>
-        <p className="text-sm text-hive-muted">Update details while your request is still open.</p>
+        <h1 className="text-[28px] sm:text-[34px] font-semibold text-hive-text leading-tight">
+          Edit request
+        </h1>
+        <p className="text-[15px] font-normal text-hive-muted mt-1">
+          Update details while your request is still open.
+        </p>
       </div>
 
-      <div className="bg-hive-surface border border-hive-border rounded-2xl p-6 shadow-sm">
+      <div className="bg-white border-[3px] border-[#f3b6cb] rounded-[20px] p-[28px]">
         <ErrandForm
           isEdit
           hasExistingLocation={errand.hasLocation}

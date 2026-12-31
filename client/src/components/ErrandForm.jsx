@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MapPin, X } from "lucide-react";
 import { CATEGORIES } from "../lib/constants.js";
 import { ErrorBanner } from "./Feedback.jsx";
 
@@ -17,12 +16,11 @@ export function ErrandForm({
   const [category, setCategory] = useState(initialValues.category || "CAMPUS");
   const [areaLabel, setAreaLabel] = useState(initialValues.areaLabel || "");
 
-  // locationMode: "unchanged" | "set" | "remove" | "none"
   const [locationMode, setLocationMode] = useState(
     isEdit && hasExistingLocation ? "unchanged" : "none"
   );
   const [coords, setCoords] = useState(null);
-  const [geoState, setGeoState] = useState("idle"); // idle | requesting | allowed | denied | unavailable
+  const [geoState, setGeoState] = useState("idle");
   const [clientError, setClientError] = useState("");
 
   const handleUseLocation = () => {
@@ -94,7 +92,7 @@ export function ErrandForm({
 
       <div>
         <div className="flex justify-between items-baseline">
-          <label htmlFor="title" className="block text-sm font-medium text-hive-text">
+          <label htmlFor="title" className="block text-[15px] font-medium text-hive-text">
             Title <span className="text-hive-danger">*</span>
           </label>
           <span className="text-xs text-hive-muted">{title.trim().length}/80</span>
@@ -108,13 +106,13 @@ export function ErrandForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g. Borrow a scientific calculator for class"
-          className="mt-1.5 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
+          className="mt-1.5 w-full px-4 py-2.5 rounded-xl border border-hive-input-border bg-white text-[15px] text-hive-text"
         />
       </div>
 
       <div>
         <div className="flex justify-between items-baseline">
-          <label htmlFor="description" className="block text-sm font-medium text-hive-text">
+          <label htmlFor="description" className="block text-[15px] font-medium text-hive-text">
             Description <span className="text-hive-danger">*</span>
           </label>
           <span className="text-xs text-hive-muted">{description.trim().length}/500</span>
@@ -128,20 +126,20 @@ export function ErrandForm({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Explain what you need and when/where you'd like to meet."
-          className="mt-1.5 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
+          className="mt-1.5 w-full px-4 py-2.5 rounded-xl border border-hive-input-border bg-white text-[15px] text-hive-text"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="category" className="block text-sm font-medium text-hive-text">
+          <label htmlFor="category" className="block text-[15px] font-medium text-hive-text">
             Category <span className="text-hive-danger">*</span>
           </label>
           <select
             id="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="mt-1.5 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
+            className="mt-1.5 w-full px-4 py-2.5 rounded-xl border border-hive-input-border bg-white text-[15px] text-hive-text"
           >
             {CATEGORIES.map((c) => (
               <option key={c.value} value={c.value}>
@@ -152,7 +150,7 @@ export function ErrandForm({
         </div>
 
         <div>
-          <label htmlFor="areaLabel" className="block text-sm font-medium text-hive-text">
+          <label htmlFor="areaLabel" className="block text-[15px] font-medium text-hive-text">
             Public area landmark <span className="text-hive-danger">*</span>
           </label>
           <input
@@ -164,7 +162,7 @@ export function ErrandForm({
             value={areaLabel}
             onChange={(e) => setAreaLabel(e.target.value)}
             placeholder="e.g. Main Library Entrance"
-            className="mt-1.5 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm text-hive-text"
+            className="mt-1.5 w-full px-4 py-2.5 rounded-xl border border-hive-input-border bg-white text-[15px] text-hive-text"
           />
           <p className="mt-1 text-xs text-hive-muted">
             Use a public landmark only — never share a home address or room number.
@@ -172,10 +170,10 @@ export function ErrandForm({
         </div>
       </div>
 
-      <div className="bg-hive-bg border border-hive-border rounded-xl p-4 space-y-2">
+      <div className="bg-hive-bg/55 border border-hive-border rounded-2xl p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-sm font-medium text-hive-text">
+            <p className="text-[15px] font-medium text-hive-text">
               Approximate location (optional)
             </p>
             <p className="text-xs text-hive-muted">
@@ -187,13 +185,13 @@ export function ErrandForm({
               type="button"
               onClick={handleUseLocation}
               disabled={geoState === "requesting"}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hive-border bg-white text-xs font-medium text-hive-text hover:bg-hive-bg disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-hive-input-border bg-white text-xs font-medium text-hive-text hover:-translate-y-0.5 hover:-rotate-1 transition-transform disabled:opacity-50"
             >
-              <MapPin className="w-3.5 h-3.5 text-hive-primary" aria-hidden="true" />
+              📍{" "}
               {geoState === "requesting"
                 ? "Locating..."
                 : locationMode === "set" || locationMode === "unchanged"
-                ? "Update approximate location"
+                ? "Update location"
                 : "Use approximate location"}
             </button>
 
@@ -201,22 +199,21 @@ export function ErrandForm({
               <button
                 type="button"
                 onClick={handleRemoveLocation}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-hive-border bg-white text-xs font-medium text-hive-danger hover:bg-red-50"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-white text-xs font-medium text-hive-danger hover:bg-red-50"
               >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                Remove
+                ✕ Remove
               </button>
             )}
           </div>
         </div>
 
         {locationMode === "unchanged" && (
-          <p className="text-xs text-hive-primary font-medium">
+          <p className="text-xs text-[#17694a] font-medium">
             Approximate location is currently attached.
           </p>
         )}
         {locationMode === "set" && coords && (
-          <p className="text-xs text-hive-primary font-medium">
+          <p className="text-xs text-[#17694a] font-medium">
             Approximate location attached (rounded to ~1 km).
           </p>
         )}
@@ -226,12 +223,12 @@ export function ErrandForm({
           </p>
         )}
         {geoState === "denied" && (
-          <p className="text-xs text-amber-800">
+          <p className="text-xs text-hive-danger">
             Location permission was denied. You can still post without location.
           </p>
         )}
         {geoState === "unavailable" && (
-          <p className="text-xs text-amber-800">
+          <p className="text-xs text-hive-danger">
             Geolocation is unavailable in this browser.
           </p>
         )}
@@ -242,16 +239,16 @@ export function ErrandForm({
           type="button"
           onClick={onCancel}
           disabled={isPending}
-          className="px-4 py-2 rounded-lg border border-hive-border text-sm font-medium text-hive-text hover:bg-hive-bg disabled:opacity-50"
+          className="px-4 py-2.5 rounded-xl border border-hive-input-border bg-white text-[15px] font-medium text-hive-text hover:-translate-y-0.5 transition-transform disabled:opacity-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isPending}
-          className="px-5 py-2 rounded-lg bg-hive-primary hover:bg-hive-primary-hover text-white text-sm font-semibold disabled:opacity-50"
+          className="px-5 py-2.5 rounded-[12px] bg-[#c2336b] hover:bg-[#a32657] border border-[#c2336b] text-white text-[16px] font-medium hover:-translate-y-[3px] hover:-rotate-1 transition-transform disabled:opacity-50"
         >
-          {isPending ? "Saving..." : isEdit ? "Save changes" : "Post request"}
+          {isPending ? "Saving..." : isEdit ? "Save changes" : "+ Post request"}
         </button>
       </div>
     </form>

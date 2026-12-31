@@ -56,21 +56,21 @@ export function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-hive-bg px-4 py-12">
-      <div className="max-w-md w-full bg-hive-surface border border-hive-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="text-center space-y-1.5">
-          <div className="w-10 h-10 rounded-xl bg-hive-primary text-white flex items-center justify-center text-lg font-bold mx-auto">
-            H
+    <div className="min-h-screen flex items-center justify-center bg-hive-bg px-4 py-10">
+      <div className="max-w-[400px] w-full bg-hive-surface border border-hive-border rounded-[20px] p-8 space-y-5">
+        <div className="space-y-1">
+          <div className="text-2xl font-semibold text-hive-text flex items-center gap-2">
+            <span aria-hidden="true">☕</span>
+            <span>Join your block</span>
           </div>
-          <h1 className="text-2xl font-bold text-hive-text">Join HelpHive</h1>
           <p className="text-sm text-hive-muted">
-            Choose your community to see and post local favors.
+            Pick your community to borrow, lend, and help nearby.
           </p>
         </div>
 
         <ErrorBanner message={error} />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-hive-text">
               Full name
@@ -81,9 +81,10 @@ export function Register() {
               required
               minLength={2}
               maxLength={60}
+              placeholder="Ayush Jain"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
+              className="mt-1 w-full px-3.5 py-2.5 rounded-[10px] border-2 border-[#cfd8d2] bg-white text-sm"
             />
           </div>
 
@@ -96,9 +97,10 @@ export function Register() {
               type="email"
               required
               autoComplete="email"
+              placeholder="you@campus.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
+              className="mt-1 w-full px-3.5 py-2.5 rounded-[10px] border-2 border-[#cfd8d2] bg-white text-sm"
             />
           </div>
 
@@ -112,11 +114,11 @@ export function Register() {
               required
               minLength={10}
               autoComplete="new-password"
+              placeholder="At least 10 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
+              className="mt-1 w-full px-3.5 py-2.5 rounded-[10px] border-2 border-[#cfd8d2] bg-white text-sm"
             />
-            <p className="mt-1 text-xs text-hive-muted">Minimum 10 characters.</p>
           </div>
 
           <div>
@@ -127,7 +129,7 @@ export function Register() {
               id="communityId"
               value={communityId}
               onChange={(e) => setCommunityId(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
+              className="mt-1 w-full px-3.5 py-2.5 rounded-[10px] border-2 border-[#cfd8d2] bg-white text-sm"
             >
               {(communitiesQuery.data || [
                 { id: "campus-demo", name: "Demo Campus" },
@@ -140,24 +142,24 @@ export function Register() {
             </select>
           </div>
 
-          <p className="text-xs text-hive-muted bg-hive-bg border border-hive-border rounded-lg p-3">
-            Community guidelines: HelpHive is for small everyday favors only. Do not post emergency
-            requests, illegal items, medical exchanges, or private home/room numbers.
+          <p className="text-xs text-hive-muted bg-hive-tag/60 border border-[#e9c98f] rounded-xl p-3">
+            Community rule: HelpHive is for small everyday favors only — no spam, emergency
+            requests, medical exchanges, or private room numbers.
           </p>
 
           <button
             type="submit"
             disabled={isPending}
-            className="w-full py-2.5 rounded-lg bg-hive-primary hover:bg-hive-primary-hover text-white text-sm font-semibold disabled:opacity-50"
+            className="w-full h-[50px] rounded-xl bg-hive-primary hover:bg-hive-primary-hover text-white text-base font-bold transition-transform hover:-translate-y-0.5 hover:-rotate-1 disabled:opacity-50"
           >
-            {isPending ? "Creating account..." : "Create account"}
+            {isPending ? "Creating account..." : "Pour my cup"}
           </button>
         </form>
 
         <p className="text-center text-sm text-hive-muted">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-hive-primary hover:underline">
-            Sign in
+          <Link to="/login" className="font-bold text-[#17694a] underline">
+            Knock on the door
           </Link>
         </p>
       </div>

@@ -1,10 +1,10 @@
 export const CATEGORIES = [
-  { value: "GROCERIES", label: "Groceries" },
-  { value: "TRANSPORT", label: "Transport" },
-  { value: "BORROW", label: "Borrow" },
-  { value: "CAMPUS", label: "Campus" },
-  { value: "DELIVERY", label: "Delivery" },
-  { value: "OTHER", label: "Other" },
+  { value: "GROCERIES", label: "🧺 Groceries" },
+  { value: "TRANSPORT", label: "🚗 Transport" },
+  { value: "BORROW", label: "📖 Borrow" },
+  { value: "CAMPUS", label: "🎓 Campus" },
+  { value: "DELIVERY", label: "📦 Delivery" },
+  { value: "OTHER", label: "🏷️ Other" },
 ];
 
 export const CATEGORY_LABELS = Object.fromEntries(
@@ -14,15 +14,15 @@ export const CATEGORY_LABELS = Object.fromEntries(
 export const STATUS_META = {
   OPEN: {
     label: "Open",
-    classes: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    classes: "bg-emerald-50 text-emerald-900 border-emerald-200",
   },
   IN_PROGRESS: {
     label: "In progress",
-    classes: "bg-amber-50 text-amber-900 border-amber-300",
+    classes: "bg-[#fff3c4] text-[#14291f] border-[#e9c98f]",
   },
   AWAITING_CONFIRMATION: {
     label: "Awaiting confirmation",
-    classes: "bg-amber-100 text-amber-950 border-amber-400",
+    classes: "bg-amber-100 text-[#14291f] border-amber-300",
   },
   COMPLETED: {
     label: "Completed",
@@ -30,7 +30,7 @@ export const STATUS_META = {
   },
   CANCELLED: {
     label: "Cancelled",
-    classes: "bg-red-50 text-red-800 border-red-200",
+    classes: "bg-red-50 text-[#b23c22] border-red-200",
   },
 };
 

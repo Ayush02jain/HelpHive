@@ -19,13 +19,15 @@ export function CreateErrand() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-hive-text">Post a request</h1>
-        <p className="text-sm text-hive-muted">
-          Describe the favor clearly so a nearby community member can help.
+        <h1 className="text-[28px] sm:text-[34px] font-semibold text-hive-text leading-tight">
+          Ask for a cup of sugar
+        </h1>
+        <p className="text-[15px] font-normal text-hive-muted mt-1">
+          Describe the favor clearly so someone on your block can help.
         </p>
       </div>
 
-      <div className="bg-hive-surface border border-hive-border rounded-2xl p-6 shadow-sm">
+      <div className="bg-white border-[3px] border-[#f3b6cb] rounded-[20px] p-[28px]">
         <ErrandForm
           isPending={mutation.isPending}
           apiError={mutation.error?.message}

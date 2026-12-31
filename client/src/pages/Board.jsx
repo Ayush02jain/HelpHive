@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { fetchBoardErrands, searchNearbyErrands } from "../api/errands.js";
 import { COMMUNITY_NAMES } from "../lib/constants.js";
@@ -81,20 +80,21 @@ export function Board() {
   const meta = boardQuery.data?.meta || { page: 1, totalPages: 0, total: 0 };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-hive-text">Community board</h1>
-          <p className="text-sm text-hive-muted">
+          <h1 className="text-[28px] sm:text-[34px] font-semibold text-hive-text leading-tight">
+            Who needs some sugar?
+          </h1>
+          <p className="text-sm text-hive-muted mt-1">
             {COMMUNITY_NAMES[user?.communityId] || user?.communityId} · Open requests
           </p>
         </div>
         <Link
           to="/errands/new"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-hive-primary hover:bg-hive-primary-hover text-white text-sm font-semibold"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[12px] bg-[#c2336b] hover:bg-[#a32657] border border-[#c2336b] text-white text-[16px] font-medium hover:-translate-y-[3px] hover:-rotate-1 transition-transform"
         >
-          <Plus className="w-4 h-4" aria-hidden="true" />
-          Post request
+          + Post request
         </Link>
       </div>
 
@@ -122,17 +122,19 @@ export function Board() {
       />
 
       {boardQuery.isError && (
-        <ErrorBanner
-          message={boardQuery.error?.message || "Failed to load board"}
-          onRetry={() => boardQuery.refetch()}
-        />
+        <div className="mb-6">
+          <ErrorBanner
+            message={boardQuery.error?.message || "Failed to load board"}
+            onRetry={() => boardQuery.refetch()}
+          />
+        </div>
       )}
 
       {boardQuery.isLoading ? (
         <BoardSkeleton />
       ) : items.length === 0 ? (
         <EmptyState
-          title="No open requests match right now"
+          title="No sugar here yet. Try another search."
           description={
             isNearbyQuery
               ? `No open requests with approximate location found within ${radiusKm} km. Try increasing the radius or turning off Nearby.`
@@ -141,27 +143,27 @@ export function Board() {
           action={
             <Link
               to="/errands/new"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-hive-primary text-white text-sm font-semibold hover:bg-hive-primary-hover"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-hive-primary text-white text-sm font-medium hover:bg-hive-primary-hover"
             >
-              Post a request
+              + Post request
             </Link>
           }
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]">
             {items.map((errand) => (
               <ErrandCard key={errand.id} errand={errand} />
             ))}
           </div>
 
           {meta.totalPages > 1 && (
-            <div className="flex items-center justify-center gap-3 pt-2">
+            <div className="flex items-center justify-center gap-3 pt-8">
               <button
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-lg border border-hive-border bg-white text-sm font-medium disabled:opacity-40 hover:bg-hive-bg"
+                className="px-4 py-2 rounded-xl border border-hive-input-border bg-white text-sm font-medium disabled:opacity-40"
               >
                 Previous
               </button>
@@ -172,7 +174,7 @@ export function Board() {
                 type="button"
                 disabled={page >= meta.totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-3 py-1.5 rounded-lg border border-hive-border bg-white text-sm font-medium disabled:opacity-40 hover:bg-hive-bg"
+                className="px-4 py-2 rounded-xl border border-hive-input-border bg-white text-sm font-medium disabled:opacity-40"
               >
                 Next
               </button>

@@ -202,12 +202,15 @@ export function ErrandDetail() {
         Back to board
       </Link>
 
-      <section className="bg-hive-surface border border-hive-border rounded-2xl p-6 shadow-sm space-y-5">
+      <section className="hh-card bg-white border-[3px] border-[#f3b6cb] rounded-[20px] p-[28px] space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wide text-hive-primary bg-hive-primary/10 px-2.5 py-1 rounded-md">
-            {CATEGORY_LABELS[errand.category] || errand.category}
-          </span>
-          <StatusBadge status={errand.status} />
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[14px] font-normal text-hive-text bg-hive-tag px-3 py-1 rounded-full">
+              {CATEGORY_LABELS[errand.category] || errand.category}
+            </span>
+            <StatusBadge status={errand.status} />
+          </div>
+          <span className="hh-mini-cup" aria-hidden="true" />
         </div>
 
         <div>

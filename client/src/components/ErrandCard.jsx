@@ -1,77 +1,48 @@
 import { Link } from "react-router-dom";
-import {
-  BookOpen,
-  Car,
-  GraduationCap,
-  MapPin,
-  Package,
-  ShoppingBasket,
-  Tag,
-} from "lucide-react";
 import { CATEGORY_LABELS } from "../lib/constants.js";
 import { StatusBadge } from "./StatusBadge.jsx";
 
-const CATEGORY_ICONS = {
-  GROCERIES: ShoppingBasket,
-  TRANSPORT: Car,
-  BORROW: BookOpen,
-  CAMPUS: GraduationCap,
-  DELIVERY: Package,
-  OTHER: Tag,
-};
-
 export function ErrandCard({ errand, showHelper = false }) {
-  const Icon = CATEGORY_ICONS[errand.category] || Tag;
   const catLabel = CATEGORY_LABELS[errand.category] || errand.category;
 
   return (
-    <article className="bg-hive-surface border border-hive-border rounded-xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-hive-primary/40 transition-colors">
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-hive-muted bg-hive-bg px-2.5 py-1 rounded-md border border-hive-border">
-            <Icon className="w-3.5 h-3.5 text-hive-primary" aria-hidden="true" />
-            {catLabel}
-          </span>
-          <StatusBadge status={errand.status} />
-        </div>
-
-        <div>
-          <h3 className="text-base font-semibold text-hive-text leading-snug line-clamp-2">
-            {errand.title}
-          </h3>
-          <p className="mt-1.5 text-sm text-hive-muted line-clamp-2">
-            {errand.description}
-          </p>
-        </div>
+    <article className="hh-card bg-white border-[3px] border-[#f3b6cb] rounded-[20px] p-[28px] flex flex-col gap-4 leading-[1.6] hover:-translate-y-[5px] transition-transform duration-200">
+      <div className="flex items-center gap-4">
+        <span className="inline-flex items-center text-[15px] font-normal text-[#14291f] bg-[#fff3c4] px-3 py-1 rounded-full">
+          {catLabel}
+        </span>
+        {errand.status !== "OPEN" && <StatusBadge status={errand.status} />}
+        <span className="hh-mini-cup ml-auto" aria-hidden="true" />
       </div>
 
-      <div className="space-y-3 pt-2 border-t border-hive-border/60">
-        <div className="flex items-center justify-between gap-2 text-xs text-hive-muted">
-          <span className="inline-flex items-center gap-1 truncate">
-            <MapPin className="w-3.5 h-3.5 shrink-0 text-hive-primary" aria-hidden="true" />
-            <span className="truncate">{errand.areaLabel}</span>
-          </span>
-          {typeof errand.distanceKm === "number" && (
-            <span className="shrink-0 font-medium text-hive-text bg-hive-accent/25 px-2 py-0.5 rounded">
-              ~{errand.distanceKm} km
-            </span>
-          )}
-        </div>
+      <h2 className="text-[20px] font-medium text-[#14291f] leading-[1.35] m-0">
+        {errand.title}
+      </h2>
 
-        <div className="flex items-center justify-between gap-2">
-          <div className="text-xs text-hive-muted truncate">
-            <span>By {errand.requester?.name || "Member"}</span>
-            {showHelper && errand.helper && (
-              <span> · Helper: {errand.helper.name}</span>
-            )}
-          </div>
-          <Link
-            to={`/errands/${errand.id}`}
-            className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-hive-primary text-white hover:bg-hive-primary-hover transition-colors shrink-0"
-          >
-            View request
-          </Link>
-        </div>
+      <p className="text-[16px] font-normal text-[#14291f] m-0">
+        {errand.description}
+      </p>
+
+      <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-[15px] font-normal text-[#5d6b64]">
+        <span className="truncate">📍 {errand.areaLabel}</span>
+        {typeof errand.distanceKm === "number" && (
+          <span className="shrink-0 text-xs font-medium text-[#14291f] bg-[#fff3c4] px-2.5 py-0.5 rounded-full">
+            ~{errand.distanceKm} km
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="text-[15px] font-normal text-[#14291f] truncate">
+          By {errand.requester?.name || "Member"}
+          {showHelper && errand.helper ? ` · Helper: ${errand.helper.name}` : ""}
+        </span>
+        <Link
+          to={`/errands/${errand.id}`}
+          className="ml-auto inline-flex items-center justify-center px-4 py-2.5 rounded-[12px] border border-[#c9b3bb] bg-white text-[15px] font-medium text-[#14291f] hover:-translate-y-[3px] hover:-rotate-1 transition-transform shrink-0"
+        >
+          View request
+        </Link>
       </div>
     </article>
   );

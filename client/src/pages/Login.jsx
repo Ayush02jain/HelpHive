@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { ErrorBanner, LoadingSpinner } from "../components/Feedback.jsx";
+import "./Login.css";
 
 export function Login() {
   const { user, isLoading, login } = useAuth();
@@ -13,7 +14,7 @@ export function Login() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-hive-bg">
+      <div className="min-h-screen flex items-center justify-center bg-[#ffe3ec] text-[#14291f]">
         <LoadingSpinner />
       </div>
     );
@@ -38,65 +39,61 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-hive-bg px-4 py-12">
-      <div className="max-w-md w-full bg-hive-surface border border-hive-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="text-center space-y-1.5">
-          <div className="w-10 h-10 rounded-xl bg-hive-primary text-white flex items-center justify-center text-lg font-bold mx-auto">
-            H
+    <div className="hh-login-page">
+      <div className="hh-cup-area">
+        <div className="hh-cup" role="img" aria-label="A cup that fills with sugar as you type">
+          <div className="hh-inside">
+            <div className="hh-sugar" />
           </div>
-          <h1 className="text-2xl font-bold text-hive-text">Sign in to HelpHive</h1>
-          <p className="text-sm text-hive-muted">Small favors, stronger communities.</p>
+          <div className="hh-handle" />
         </div>
+        <p>Fill the cup to get in</p>
+      </div>
 
-        <ErrorBanner message={error} />
+      <main className="hh-login-card">
+        <h1>Got sugar?</h1>
+        <p className="hh-subtitle">Borrow a cup. Return a smile.</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-hive-text">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
-            />
+        {error && (
+          <div className="mb-3">
+            <ErrorBanner message={error} />
           </div>
+        )}
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-hive-text">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hive-border bg-white text-sm"
-            />
-          </div>
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@campus.edu"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full py-2.5 rounded-lg bg-hive-primary hover:bg-hive-primary-hover text-white text-sm font-semibold disabled:opacity-50"
-          >
-            {isPending ? "Signing in..." : "Sign in"}
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Your secret"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <button type="submit" disabled={isPending}>
+            {isPending ? "Knocking..." : "Knock on the hive"}
           </button>
         </form>
 
-        <p className="text-center text-sm text-hive-muted">
-          New to your community board?{" "}
-          <Link to="/register" className="font-semibold text-hive-primary hover:underline">
-            Create an account
-          </Link>
+        <p className="hh-join">
+          New here? <Link to="/register">Join your block</Link>
         </p>
-      </div>
+      </main>
     </div>
   );
 }

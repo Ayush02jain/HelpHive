@@ -15,19 +15,19 @@ export function LoadingSpinner({ label = "Loading..." }) {
 
 export function BoardSkeleton() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Loading requests">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-label="Loading requests">
       {[1, 2, 3, 4, 5, 6].map((i) => (
         <div
           key={i}
-          className="bg-hive-surface border border-hive-border rounded-xl p-5 space-y-3 animate-pulse"
+          className="bg-hive-surface border border-hive-border rounded-[20px] p-7 space-y-3 animate-pulse"
         >
           <div className="flex justify-between">
-            <div className="h-5 w-20 bg-hive-border/70 rounded" />
-            <div className="h-5 w-16 bg-hive-border/70 rounded-full" />
+            <div className="h-5 w-20 bg-hive-tag rounded-full" />
+            <div className="h-5 w-8 bg-hive-border/50 rounded" />
           </div>
-          <div className="h-5 w-3/4 bg-hive-border/70 rounded" />
-          <div className="h-4 w-full bg-hive-border/50 rounded" />
-          <div className="h-4 w-2/3 bg-hive-border/50 rounded" />
+          <div className="h-5 w-3/4 bg-hive-border/40 rounded" />
+          <div className="h-4 w-full bg-hive-border/30 rounded" />
+          <div className="h-4 w-2/3 bg-hive-border/30 rounded" />
         </div>
       ))}
     </div>
